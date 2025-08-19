@@ -1,0 +1,378 @@
+.stats-page {
+  min-height: calc(100vh - 120px);
+  padding: 2.5rem; /* Slightly more padding */
+  background-color: rgba(245, 247, 250, 0.7); /* Lighter, more subtle background with transparency */
+}
+
+.container {
+  max-width: 1100px; /* Slightly narrower container for focus */
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3.5rem; /* Increased margin */
+  background: #ffffff; /* Solid white background */
+  padding: 2.5rem; /* Increased padding */
+  border-radius: 20px; /* More rounded corners */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* More pronounced shadow */
+}
+
+.header h1 {
+  color: #2c3e50; /* Darker heading color */
+  margin-bottom: 0.75rem; /* Adjusted margin */
+  font-size: 2.8rem; /* Larger font size */
+  font-weight: 800; /* Bolder font */
+}
+
+.header p {
+  color: #7f8c8d; /* Softer paragraph color */
+  font-size: 1.15rem; /* Slightly larger font */
+  margin-bottom: 1.8rem; /* Increased margin */
+}
+
+.refresh-btn {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); /* Blue gradient */
+  color: white;
+  border: none;
+  padding: 0.85rem 1.75rem; /* More padding */
+  border-radius: 10px; /* More rounded button */
+  font-size: 1.05rem; /* Slightly larger font */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+
+.refresh-btn:hover {
+  transform: translateY(-3px); /* More pronounced lift */
+  box-shadow: 0 7px 20px rgba(0, 123, 255, 0.5);
+}
+
+.loading {
+  text-align: center;
+  padding: 5rem 2rem; /* More padding */
+  color: #555; /* Darker loading text */
+}
+
+.spinner {
+  width: 60px; /* Larger spinner */
+  height: 60px; /* Larger spinner */
+  border: 5px solid #e0e0e0; /* Thicker, lighter border */
+  border-top: 5px solid #007bff; /* Blue spinner */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1.5rem; /* Increased margin */
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error {
+  text-align: center;
+  padding: 4.5rem 2rem; /* More padding */
+  background: #ffebeb; /* Light red error background */
+  border-radius: 20px; /* More rounded */
+  box-shadow: 0 5px 15px rgba(231, 76, 60, 0.1);
+  color: #c0392b; /* Darker red text */
+}
+
+.error h2 {
+  color: #e74c3c;
+  margin-bottom: 1.2rem; /* More margin */
+  font-size: 1.8rem; /* Larger font */
+}
+
+.retry-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 0.85rem 1.75rem; /* More padding */
+  border-radius: 10px; /* More rounded */
+  font-size: 1.05rem; /* Larger font */
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1.5rem; /* More margin */
+  transition: background-color 0.3s ease;
+}
+
+.retry-btn:hover {
+  background-color: #c0392b;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4.5rem 2rem; /* More padding */
+  background: #ffffff;
+  border-radius: 20px; /* More rounded */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.empty-state h3 {
+  color: #333;
+  margin-bottom: 1.2rem; /* More margin */
+  font-size: 1.6rem; /* Larger font */
+}
+
+.empty-state p {
+  color: #666;
+  margin-bottom: 2.5rem; /* More margin */
+}
+
+.create-link-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #28a745 0%, #218838 100%); /* Green gradient */
+  color: white;
+  text-decoration: none;
+  padding: 1.1rem 2.2rem; /* More padding */
+  border-radius: 10px; /* More rounded */
+  font-weight: 600;
+  font-size: 1.1rem; /* Larger font */
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+}
+
+.create-link-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(40, 167, 69, 0.5);
+}
+
+.urls-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem; /* Increased gap between cards */
+}
+
+.url-card {
+  background: #ffffff;
+  border-radius: 18px; /* More rounded */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.url-card:hover {
+  transform: translateY(-3px); /* More pronounced lift */
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.url-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.8rem; /* More padding */
+  border-bottom: 1px solid #f0f0f0; /* Lighter border */
+  background-color: #fcfcfc; /* Slightly off-white header */
+}
+
+.url-info {
+  flex: 1;
+}
+
+.short-url {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* More gap */
+  margin-bottom: 0.6rem; /* More margin */
+}
+
+.short-url span {
+  font-family: 'Roboto Mono', monospace; /* Different monospace font */
+  font-size: 1.2rem; /* Larger font */
+  font-weight: 700; /* Bolder */
+  color: #007bff; /* Blue short URL */
+}
+
+.copy-btn-small {
+  background: #e9ecef; /* Light grey background */
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem; /* Slightly smaller font */
+  padding: 0.4rem 0.7rem; /* Adjusted padding */
+  border-radius: 6px; /* More rounded */
+  transition: all 0.3s ease;
+  color: #495057; /* Darker text color */
+  font-weight: 500;
+}
+
+.copy-btn-small:hover {
+  background-color: #d1d8df; /* Darker grey on hover */
+  transform: translateY(-1px);
+}
+
+.url-meta {
+  display: flex;
+  gap: 1.2rem; /* More gap */
+  font-size: 0.95rem; /* Slightly larger font */
+  color: #777; /* Softer color */
+}
+
+.click-count {
+  text-align: center;
+  padding: 1.2rem; /* More padding */
+  background: linear-gradient(135deg, #6f42c1 0%, #a289e8 100%); /* Purple gradient */
+  color: white;
+  border-radius: 12px; /* More rounded */
+  min-width: 90px; /* Wider */
+  box-shadow: 0 4px 10px rgba(111, 66, 193, 0.3);
+}
+
+.click-count .count {
+  display: block;
+  font-size: 2.4rem; /* Larger count */
+  font-weight: bold;
+  line-height: 1;
+}
+
+.click-count .label {
+  font-size: 0.85rem; /* Slightly larger label */
+  opacity: 0.95;
+}
+
+.clicks-section {
+  border-top: 1px solid #f0f0f0; /* Lighter border */
+}
+
+.toggle-clicks-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 1.2rem 1.8rem; /* More padding */
+  text-align: left;
+  cursor: pointer;
+  font-size: 1.05rem; /* Slightly larger font */
+  font-weight: 600;
+  color: #007bff; /* Blue toggle button */
+  transition: background-color 0.3s ease;
+}
+
+.toggle-clicks-btn:hover {
+  background-color: #f5f7fa; /* Matches page background on hover */
+}
+
+.clicks-details {
+  padding: 0 1.8rem 1.8rem; /* More padding */
+  background-color: #f5f7fa; /* Matches page background */
+  border-top: 1px solid #e0e0e0; /* Added subtle border */
+}
+
+.clicks-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1.2rem; /* More gap */
+  padding: 1.2rem 0 0.6rem; /* Adjusted padding */
+  font-weight: 700; /* Bolder */
+  color: #333;
+  border-bottom: 2px solid #ced4da; /* Slightly darker border */
+}
+
+.clicks-list {
+  max-height: 350px; /* Taller list */
+  overflow-y: auto;
+}
+
+.click-item {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1.2rem; /* More gap */
+  padding: 0.85rem 0; /* Adjusted padding */
+  border-bottom: 1px solid #e9ecef; /* Lighter border */
+  font-size: 0.95rem; /* Slightly larger font */
+}
+
+.click-item:last-child {
+  border-bottom: none;
+}
+
+.timestamp {
+  color: #333;
+}
+
+.referrer {
+  color: #007bff; /* Blue referrer */
+  font-weight: 500;
+}
+
+.location {
+  color: #666;
+}
+
+.no-clicks {
+  padding: 2.5rem 1.8rem; /* More padding */
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  background-color: #f5f7fa; /* Matches page background */
+  border-radius: 0 0 18px 18px; /* Rounded bottom corners */
+}
+
+@media (max-width: 768px) {
+  .stats-page {
+    padding: 1.5rem;
+  }
+  
+  .header {
+    padding: 2rem;
+  }
+  
+  .header h1 {
+    font-size: 2.2rem;
+  }
+  
+  .url-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.2rem;
+  }
+  
+  .url-meta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .click-count {
+    align-self: center;
+  }
+  
+  .clicks-header,
+  .click-item {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  
+  .clicks-header {
+    display: none;
+  }
+  
+  .click-item {
+    background: white;
+    padding: 1.2rem;
+    margin-bottom: 0.6rem;
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+  }
+  
+  .click-item span {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  
+  .click-item span:before {
+    font-weight: 600;
+    margin-right: 0.5rem;
+  }
+  
+  .timestamp:before {
+    content: "Time: ";
+  }
+  
+  .referrer:before {
+    content: "Source: ";
+  }
+  
+  .location:before {
+    content: "Location: ";
+  }
+}
